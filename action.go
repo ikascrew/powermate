@@ -30,3 +30,12 @@ var handler func(Event) error
 func HandleFunc(fn func(Event) error) {
 	handler = fn
 }
+
+// Logger を設定すると診断ログ(デバイス検出、生レポート等)を出力する
+var Logger func(format string, v ...interface{})
+
+func logf(format string, v ...interface{}) {
+	if Logger != nil {
+		Logger(format, v...)
+	}
+}
