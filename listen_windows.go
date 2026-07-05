@@ -69,16 +69,10 @@ func Listen(fname string) error {
 	// HID input report: [report ID (0), button state, rotation delta, ...]
 	buf := make([]byte, 64)
 	pressed := false
-	reports := 0
 	for {
 		var n uint32
 		if err := syscall.ReadFile(device, buf, &n, nil); err != nil {
 			return err
-		}
-		// 最初の数レポートは生バイト列をログに出す(オフセット調査用)
-		if reports < 10 {
-			reports++
-			logf("powermate report(%d): % X", n, buf[:n])
 		}
 		if n < 3 {
 			continue
